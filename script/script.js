@@ -1,4 +1,4 @@
-// --- MENU DATA (unchanged) ---
+// --- MENU DATA ---
 const menuItems = [
   { id: 1, nameEn: "Slow Pour Latte", nameIt: "Latte Lento", price: 5.25, emoji: "🥛" },
   { id: 2, nameEn: "Honey Cinnamon Cortado", nameIt: "Cortado Miele e Cannella", price: 5.75, emoji: "🍯" },
@@ -19,9 +19,8 @@ let cart = [];
 let loyaltyPoints = 0;
 let activeDiscount = 0;
 const POINTS_PER_DOLLAR = 10;
-let currentLang = 'en'; // 'en' or 'it'
+let currentLang = 'en';
 
-// Translation dictionary for UI elements
 const translations = {
   en: {
     logoText: "The Roastery Café", logoTagline: "Artisanal coffee · soulful music",
@@ -38,7 +37,8 @@ const translations = {
     emptyCart: "Your cart is empty", totalPrefix: "Total:", subtotalPrefix: "Subtotal:", discountPrefix: "Discount:",
     addToast: "added to cart", removeToast: "Item removed", orderPlaced: "Order confirmed! Points added. Thank you.",
     redeemSuccess: "200 points redeemed! $6 discount applied.", redeemFail: "Not enough points.", redeemFreeAdded: "Added a FREE drink to your cart!",
-    pointsEarnedToast: "You earned {points} loyalty points!", discountExists: "Discount already applied to this order."
+    pointsEarnedToast: "You earned {points} loyalty points!", discountExists: "Discount already applied to this order.",
+    addButton: "Add"
   },
   it: {
     logoText: "The Roastery Café", logoTagline: "Caffè artigianale · musica dal vivo",
@@ -55,7 +55,8 @@ const translations = {
     emptyCart: "Il carrello è vuoto", totalPrefix: "Totale:", subtotalPrefix: "Subtotale:", discountPrefix: "Sconto:",
     addToast: "aggiunto al carrello", removeToast: "Articolo rimosso", orderPlaced: "Ordine confermato! Punti aggiunti. Grazie.",
     redeemSuccess: "200 punti riscattati! Sconto di $6 applicato.", redeemFail: "Punti insufficienti.", redeemFreeAdded: "Bevanda GRATUITA aggiunta al carrello!",
-    pointsEarnedToast: "Hai guadagnato {points} punti fedeltà!", discountExists: "Sconto già applicato a questo ordine."
+    pointsEarnedToast: "Hai guadagnato {points} punti fedeltà!", discountExists: "Sconto già applicato a questo ordine.",
+    addButton: "Aggiungi"
   }
 };
 
@@ -96,15 +97,16 @@ function renderMenu() {
   const container = document.getElementById("menu-grid");
   if (!container) return;
   container.innerHTML = "";
+  const t = translations[currentLang];
   menuItems.forEach(item => {
     const name = currentLang === 'en' ? item.nameEn : item.nameIt;
     const card = document.createElement("div");
     card.className = "menu-card";
     card.innerHTML = `
-        <div style="font-size:2rem;">${item.emoji}</div>
+        <div class="menu-emoji">${item.emoji}</div>
         <h3>${name}</h3>
         <div class="price">$${item.price.toFixed(2)}</div>
-        <button class="add-btn" data-id="${item.id}"><i class="fas fa-plus-circle"></i> ${currentLang === 'en' ? 'Add' : 'Aggiungi'}</button>
+        <button class="add-btn" data-id="${item.id}"><i class="fas fa-plus-circle"></i> ${t.addButton}</button>
       `;
     container.appendChild(card);
   });
@@ -114,7 +116,7 @@ function renderMenu() {
       const found = menuItems.find(i => i.id === id);
       if (found) {
         const itemName = currentLang === 'en' ? found.nameEn : found.nameIt;
-        addToCart({ ...found, displayName: itemName });
+        addToCart({ id: found.id, name: itemName, price: found.price });
       }
     });
   });
@@ -136,15 +138,12 @@ function renderEvents() {
   });
 }
 
-function addToCart(menuItemWithDisplay) {
-  const existing = cart.find(item => item.id === menuItemWithDisplay.id && !item.isFreebie);
-  if (existing) {
-    existing.quantity += 1;
-  } else {
-    cart.push({ id: menuItemWithDisplay.id, name: menuItemWithDisplay.displayName, price: menuItemWithDisplay.price, quantity: 1, isFreebie: false });
-  }
+function addToCart(menuItem) {
+  const existing = cart.find(item => item.id === menuItem.id && !item.isFreebie);
+  if (existing) existing.quantity += 1;
+  else cart.push({ ...menuItem, quantity: 1, isFreebie: false });
   renderCart();
-  showToast(`➕ ${menuItemWithDisplay.displayName} ${translations[currentLang].addToast}`);
+  showToast(`➕ ${menuItem.name} ${translations[currentLang].addToast}`);
 }
 
 function renderCart() {
@@ -189,8 +188,7 @@ function addLoyaltyPointsFromOrder(totalAmount) {
     const pointsEarned = Math.floor(totalAmount * POINTS_PER_DOLLAR);
     loyaltyPoints += pointsEarned;
     saveLoyalty();
-    let msg = translations[currentLang].pointsEarnedToast.replace("{points}", pointsEarned);
-    showToast(msg);
+    showToast(translations[currentLang].pointsEarnedToast.replace("{points}", pointsEarned));
   }
 }
 
@@ -208,19 +206,11 @@ function redeemPoints() {
   const t = translations[currentLang];
   if (loyaltyPoints >= 200) {
     if (cart.length > 0) {
-      if (activeDiscount === 0) {
-        activeDiscount = 6.0;
-        loyaltyPoints -= 200;
-        saveLoyalty();
-        renderCart();
-        showToast(t.redeemSuccess);
-      } else showToast(t.discountExists);
+      if (activeDiscount === 0) { activeDiscount = 6.0; loyaltyPoints -= 200; saveLoyalty(); renderCart(); showToast(t.redeemSuccess); }
+      else showToast(t.discountExists);
     } else {
       cart.push({ id: 'freebie_' + Date.now(), name: currentLang === 'en' ? "Free Reward Drink" : "Bevanda Premio Gratuita", price: 0, quantity: 1, isFreebie: true });
-      loyaltyPoints -= 200;
-      saveLoyalty();
-      renderCart();
-      showToast(t.redeemFreeAdded);
+      loyaltyPoints -= 200; saveLoyalty(); renderCart(); showToast(t.redeemFreeAdded);
     }
   } else showToast(t.redeemFail);
 }
@@ -231,7 +221,6 @@ function updateLoyaltyUI() {
   document.getElementById("loyalty-points").innerText = loyaltyPoints;
   let percent = Math.min(100, (loyaltyPoints / 500) * 100);
   document.getElementById("progress-fill").style.width = percent + "%";
-  const t = translations[currentLang];
   const rewardMsg = document.getElementById("next-reward-msg");
   if (loyaltyPoints >= 500) rewardMsg.innerHTML = "🎉 VIP unlocked! 10% off all orders!";
   else if (loyaltyPoints >= 200) rewardMsg.innerHTML = "✅ " + (currentLang === 'en' ? "You have enough points to redeem a free drink! (200 pts)" : "Punti sufficienti per riscattare una bevanda gratis! (200 pt)");
