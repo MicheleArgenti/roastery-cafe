@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=yes">
+  <title>The Roastery Café | Caffè Artigianale & Live Music</title>
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style/style.css">
+  <script src="script/script.js" defer></script>
+</head>
+
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="logo">
+        <img src="images/logo.png" alt="Logo" class="logo-img" id="mainLogo">
+        <div class="logo-text-wrapper">
+          <span class="logo-text" id="logoText">The Roastery Café</span>
+          <span class="logo-tagline" id="logoTagline">Artisanal coffee · soulful music</span>
+        </div>
+      </a>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <button class="lang-toggle" id="langToggleBtn"><i class="fas fa-language"></i> <span
+            id="langBtnText">IT</span></button>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#order" id="navOrder"><i class="fas fa-mug-hot"></i> Order</a></li>
+        <li><a href="#loyalty" id="navLoyalty"><i class="fas fa-gem"></i> Loyalty</a></li>
+        <li><a href="#events" id="navEvents"><i class="fas fa-calendar-alt"></i> Events</a></li>
+        <li><a href="#order" class="btn-order-nav" id="navOnlineOrder"><i class="fas fa-shopping-cart"></i> Online
+            Order</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1 id="heroTitle">Brewed with passion, served with rhythm.</h1>
+          <p id="heroDesc">Small-batch roasts, live jazz nights & a loyalty program that rewards every sip. Order online
+            or join us in the heart of the city.</p>
+          <div class="hero-buttons">
+            <a href="#order" class="btn-primary" id="heroOrderBtn"><i class="fas fa-mug-hot"></i> <span>Order
+                Now</span></a>
+            <a href="#events" class="btn-secondary" id="heroEventsBtn"><span>See Events →</span> <i
+                class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="hero-img"></div>
+      </div>
+    </div>
+
+    <section id="order">
+      <div class="container">
+        <h2 class="section-title" id="orderTitle">✦ online ordering ✦</h2>
+        <p class="section-sub" id="orderSub">Freshly roasted. Handcrafted. Delivered to your table or ready for pickup.
+        </p>
+        <div class="menu-grid" id="menu-grid"></div>
+        <div class="cart-summary">
+          <h3 id="cartTitle"><i class="fas fa-shopping-bag"></i> Your Order</h3>
+          <ul class="cart-items" id="cart-items-list">
+            <li style="text-align:center; color:#9B7B5C;"><i class="fas fa-coffee"></i> Cart is empty</li>
+          </ul>
+          <div class="total" id="cart-total">Total: $0.00</div>
+          <button id="checkout-btn" class="checkout-btn"><i class="fas fa-check-circle"></i> <span
+              id="checkoutText">Complete Order (Earn Points)</span></button>
+          <p style="font-size:0.75rem; margin-top:12px; text-align:center;" id="cartNote">✨ Every $1 spent = 10 loyalty
+            points. Redeem for free drinks!</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="loyalty">
+      <div class="container">
+        <div class="loyalty-card">
+          <div class="loyalty-info">
+            <h3 id="loyaltyTitle">☕ The Roastery Rewards</h3>
+            <p id="loyaltyDesc">Earn points on every purchase, unlock free drinks & exclusive event access.</p>
+            <div class="points-display"><span class="points-number" id="loyalty-points">0</span> <span
+                id="pointsLabel">points</span></div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <p id="next-reward-msg" style="font-size:0.85rem;">Earn 200 points for a free latte</p>
+            <button id="redeem-btn" class="redeem-btn"><i class="fas fa-ticket-alt"></i> <span id="redeemText">Redeem
+                200 points (free drink)</span></button>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:3.5rem;">🎫</div>
+            <p id="vipNote" style="margin-top:6px; font-size:0.8rem;">Members get 10% off after 500 pts</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="events">
+      <div class="container">
+        <h2 class="section-title" id="eventsTitle">🎶 live music nights</h2>
+        <p class="section-sub" id="eventsSub">Every week, our stage comes alive with local artists, jazz, acoustic &
+          more.</p>
+        <div class="calendar-grid" id="events-calendar"></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p id="footerText">© 2025 The Roastery Café — 47 Brewery Lane, Downtown — <i class="fas fa-phone-alt"></i> (555)
+        328-9762</p>
+      <p id="footerTag" style="margin-top: 10px;">Artisanal coffee · loyalty rewards · intimate live music</p>
+    </div>
+  </footer>
+  <div id="toast-message" class="toast">✨ Item added</div>
+
+</body>
+
+</html>
